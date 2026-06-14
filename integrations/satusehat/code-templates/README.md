@@ -1,22 +1,31 @@
 # Mirth Code Templates
 
-Fungsi JavaScript reusable untuk dipakai lintas channel SATUSEHAT (diekspor dari Mirth Administrator → **Code Templates**).
+Fungsi JavaScript reusable (Rhino ES6) untuk channel SATUSEHAT.
 
-## Code template yang direncanakan
+> ⚠️ **Implementasi awal — belum diuji di Mirth.** Wajib uji di sandbox sebelum produksi.
+> File `.js` ini ditulis untuk di-paste/import sebagai Mirth Code Template (library "SATUSEHAT").
+> Setelah diuji & disesuaikan di Mirth, ekspor kembali (XML) untuk versioning resmi.
 
-| Template | Fungsi |
-|----------|--------|
-| `getAccessToken()` | Ambil/refresh OAuth2 token, cache di global map (cek kedaluwarsa ~1 jam) |
-| `resolvePatientIhsId(nik)` | NIK → IHS Patient ID (cache → query SATUSEHAT bila kosong) |
-| `resolvePractitionerIhsId(nik)` | NIK nakes → IHS Practitioner ID |
-| `mapIcd10(localConceptId)` | Lookup `mapping/diagnosis-icd10.csv` |
-| `mapKfa(localDrugId)` | Lookup `mapping/drug-kfa.csv` |
-| `mapLoinc(localTestId)` | Lookup `mapping/lab-loinc.csv` |
-| `buildBundle(resources)` | Susun FHIR Bundle transaction sesuai profil SATUSEHAT |
-| `postToSatusehat(bundle)` | POST + handle response/error/retry |
+## File & fungsi tersedia
+
+| File | Fungsi | Status |
+|------|--------|--------|
+| `auth.js` | `getAccessToken()`, `refreshAccessToken()`, `readStream()` | ✅ Draft |
+| `satusehat-client.js` | `satusehatGet(path)`, `satusehatPost(path, payload)` | ✅ Draft |
+| `id-resolution.js` | `resolvePatientIhsId(nik)`, `resolvePractitionerIhsId(nik)` | ✅ Draft |
+| `terminology.js` | `loadMappingTables()`, `mapIcd10()`, `mapKfa()`, `mapLoinc()` | ✅ Draft |
+| _builder Bundle_ | `buildBundle(...)`, builder per-resource | ⬜ Fase 2 |
+
+**Urutan dependensi:** `auth.js` → `satusehat-client.js` → `id-resolution.js`. Import semuanya ke library yang sama.
+
+## Konfigurasi (Configuration Map / .env)
+Nilai dibaca via `configurationMap.get(...)`. Isi dari `.env` saat deploy:
+`SATUSEHAT_AUTH_URL`, `SATUSEHAT_CLIENT_ID`, `SATUSEHAT_CLIENT_SECRET`,
+`SATUSEHAT_FHIR_BASE_URL`, `SATUSEHAT_MAPPING_DIR`.
+
+`loadMappingTables()` dipanggil di **Deploy Script** channel agar tabel terminologi termuat ke `globalMap`.
 
 ## Cara ekspor/import
-- Mirth Administrator → **Code Templates** → pilih library → **Export** ke folder ini.
-- Import sebaliknya saat setup lingkungan baru.
+- Mirth Administrator → **Code Templates** → **Import**/**Export**.
 
 > Implementasi mengikuti alur di [`../../../docs/ROADMAP-SATUSEHAT.md`](../../../docs/ROADMAP-SATUSEHAT.md) §4.
