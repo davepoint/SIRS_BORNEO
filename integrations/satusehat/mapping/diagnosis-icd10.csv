@@ -1,0 +1,5 @@
+local_concept_id,local_concept_name,icd10_code,icd10_display,notes
+,,,,
+# Contoh (hapus baris contoh saat mengisi data nyata):
+# 117855,Hypertension,I10,Essential (primary) hypertension,
+# 119481,Type 2 diabetes mellitus,E11.9,Type 2 diabetes mellitus without complications,

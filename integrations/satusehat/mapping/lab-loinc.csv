@@ -1,0 +1,5 @@
+local_test_id,local_test_name,loinc_code,loinc_display,unit,notes
+,,,,,
+# Contoh (hapus baris contoh saat mengisi data nyata):
+# HB,Hemoglobin,718-7,Hemoglobin [Mass/volume] in Blood,g/dL,
+# GLU,Glucose (fasting),1558-6,Fasting glucose [Mass/volume] in Serum or Plasma,mg/dL,

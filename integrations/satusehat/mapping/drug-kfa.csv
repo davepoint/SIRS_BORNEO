@@ -1,0 +1,5 @@
+local_drug_id,local_drug_name,kfa_code,kfa_display,notes
+,,,,
+# Contoh (hapus baris contoh saat mengisi data nyata):
+# 1001,Paracetamol 500mg tablet,93000001,Paracetamol 500 mg Tablet,
+# 1002,Amoxicillin 500mg capsule,93000123,Amoxicillin 500 mg Kapsul,

@@ -130,7 +130,7 @@ Mirth Connect ─▶ map ke SATUSEHAT / BPJS / pelaporan nasional
 - [x] Keluarkan `sdk-master` (iptv-org, salah repo) — **dihapus 2026-06-14**
 - [x] Tambahkan `README.md` root yang merujuk dokumen ini — **selesai 2026-06-14**
 - [x] Roadmap teknis SATUSEHAT — **`docs/ROADMAP-SATUSEHAT.md` (2026-06-14)**
-- [ ] Tentukan strategi git untuk workspace (lihat rekomendasi di bawah)
+- [x] Tentukan strategi git — **mono-repo, `git init` di root, branch `main` (2026-06-14)**
 - [ ] Pertimbangkan SDK/Database SIRS yang sebenarnya (FHIR-based) bila perlu
 
 ### Rekomendasi strategi git
