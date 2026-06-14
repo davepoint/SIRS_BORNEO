@@ -1,0 +1,39 @@
+@use "@carbon/react/scss/spacing" as *;
+@use "@carbon/react/scss/type" as *;
+@use "@carbon/react/scss/theme" as *;
+
+.textAreaWCloseContainer {
+  padding-inline-start: 0 !important;
+  padding-inline-end: 0 !important;
+  margin-block-start: $spacing-05;
+  margin-inline-start: 0 !important;
+  margin-inline-end: $spacing-05 !important;
+  margin-block-end: $spacing-05;
+  display: flex !important;
+  position: relative;
+}
+
+.textAreaWCloseContainerWInvalid {
+  margin-block-start: $spacing-05;
+  margin-inline-end: $spacing-05 !important;
+  margin-inline-start: 0rem;
+  display: flex !important;
+  position: relative;
+}
+
+.closeButton {
+  margin: 0 !important;
+  position: absolute !important;
+  top: $spacing-06;
+  right: 2px;
+  background-color: transparent !important;
+
+  :global(.cds--btn--icon-only) {
+    background-color: transparent !important;
+    color: $icon-primary !important;
+  }
+}
+
+:global(.cds--text-area) {
+  padding-right: $spacing-09 !important;
+}

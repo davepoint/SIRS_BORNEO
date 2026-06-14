@@ -1,0 +1,66 @@
+@use "@carbon/react/scss/spacing" as *;
+@use "@carbon/react/scss/theme" as *;
+
+.formView {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: $background;
+}
+
+.errorNotificationWrapper {
+  padding: $spacing-04 $spacing-06 0 $spacing-06;
+
+  :global(.cds--inline-notification) {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+.formContent {
+  flex: 1;
+  overflow: auto;
+  padding: $spacing-05;
+  width: 100%;
+}
+
+// Custom button spacing for form view
+.formViewActionArea {
+  :global(.buttonSet) {
+    gap: $spacing-03;
+    padding: $spacing-05;
+
+    button {
+      flex: 1;
+      min-width: auto;
+    }
+  }
+}
+
+// Pin icon styling
+.formTitleContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.pinIconContainer {
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  user-select: none;
+
+  &:hover {
+    background-color: #f0f0f0;
+  }
+
+  &.pinned {
+    color: #000000;
+  }
+
+  &.unpinned {
+    color: #6c757d;
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/clinical"
+    },
+    {
+      "path": "./apps/home"
+    },
+    {
+      "path": "./packages/bahmni-services"
+    },
+    {
+      "path": "./packages/bahmni-design-system"
+    },
+    {
+      "path": "./packages/bahmni-widgets"
+    },
+    {
+      "path": "./distro"
+    },
+    {
+      "path": "./apps/sample-app-module"
+    },
+    {
+      "path": "./apps/registration"
+    },
+    {
+      "path": "./apps/appointments"
+    }
+  ]
+}

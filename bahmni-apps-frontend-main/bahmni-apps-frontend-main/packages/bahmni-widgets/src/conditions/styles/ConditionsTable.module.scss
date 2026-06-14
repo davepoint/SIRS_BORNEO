@@ -1,0 +1,47 @@
+@use "@carbon/react/scss/type" as *;
+@use "@carbon/react/scss/spacing" as *;
+@use "@carbon/react/scss/colors" as *;
+@use "@carbon/react/scss/theme" as *;
+
+.conditionsTabList {
+  border-top: 1px solid $border-subtle;
+  margin-bottom: 0;
+}
+
+.conditionsTabPanel {
+  padding: 0 !important;
+}
+
+.conditionName {
+  @include type-style("heading-compact-01");
+}
+
+.conditionsTableBody {
+  border-collapse: collapse;
+  width: 100%;
+  border: none;
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  table {
+    table-layout: fixed;
+  }
+
+  td {
+    width: 25%;
+    overflow-wrap: anywhere;
+  }
+  td:nth-child(4) {
+    padding-inline: 0 !important;
+  }
+}
+
+.activeStatus {
+  color: $green-50;
+}
+
+.inactiveStatus {
+  color: $cool-gray-20;
+}

@@ -1,0 +1,31 @@
+{
+  "files": [],
+  "include": [],
+  "references": [
+    {
+      "path": "../apps/appointments"
+    },
+    {
+      "path": "../apps/registration"
+    },
+    {
+      "path": "../apps/clinical"
+    },
+    {
+      "path": "../packages/bahmni-widgets"
+    },
+    {
+      "path": "../packages/bahmni-design-system"
+    },
+    {
+      "path": "../apps/home"
+    },
+    {
+      "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
+    }
+  ],
+  "extends": "../tsconfig.base.json"
+}

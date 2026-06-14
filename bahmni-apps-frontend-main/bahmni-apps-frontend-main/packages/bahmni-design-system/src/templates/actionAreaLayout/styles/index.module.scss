@@ -1,0 +1,140 @@
+@use "@carbon/react/scss/spacing" as *;
+@use "@carbon/react/scss/breakpoint" as *;
+@use "@carbon/react/scss/layer" as *;
+@use "@carbon/react/scss/theme" as *;
+
+.layout {
+  position: fixed;
+  top: $spacing-09;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.collapsedModal {
+  :global(#modal-root) {
+    [role="presentation"] {
+      position: absolute;
+      left: -$spacing-09;
+      width: calc(100% + $spacing-09);
+      z-index: 9000;
+      [role="dialog"] {
+        width: 100% !important;
+        height: 100% !important;
+        max-block-size: 100%;
+      }
+    }
+  }
+}
+
+.mainDisplay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left:0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.expand {
+  left: 16rem;
+  width: calc(100vw - 16rem);
+}
+
+.collapse {
+  left: 3rem;
+}
+
+.actionArea {
+  height: 100%;
+  background: $background;
+}
+
+.extended {
+  height: 200%;
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.separator {
+  position: relative;
+  width: $spacing-02;
+  background: $background-hover;
+  cursor: col-resize;
+  z-index: 9999;
+}
+
+.separatorGrip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: $spacing-05;
+  height: $spacing-07;
+  background: $layer-active-02;
+  border-radius: $spacing-01;
+  pointer-events: none;
+}
+
+.panelGroup {
+  flex: 1;
+  min-height: 0;
+
+  > [data-panel] {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+
+    &:first-child {
+      min-width: 40% !important;
+    }
+
+    &:last-child {
+      min-width: 40% !important;
+    }
+  }
+}
+
+@include breakpoint-down(lg) {
+
+  .actionArea {
+    width: 100%;
+    left: 0;
+    z-index: 999999;
+    position: fixed;
+  }
+
+  .expand {
+    left: $spacing-05 !important;
+    width: calc(100vw - $spacing-11) !important;
+  }
+
+  .collapse {
+    display: none;
+  }
+
+  .panelGroup {
+    margin-left: $spacing-09;
+
+    > [data-panel] {
+      &:first-child:not(:last-child) {
+        display: none !important;
+      }
+
+      &:last-child {
+        flex: 1 1 100% !important;
+      }
+    }
+  }
+
+  .separator {
+    display: none;
+  }
+}

@@ -1,0 +1,45 @@
+@use "@carbon/react/scss/spacing" as *;
+@use "@carbon/react/scss/theme" as *;
+@use "@carbon/react/scss/type" as *;
+
+.sectionWrapper {
+  box-shadow: 0px 2px 6px 0px $shadow;
+  :global([data-split-view]) & {
+    overflow-x: auto;
+  }
+}
+
+.sectionName {
+  min-block-size: fit-content !important;
+  p {
+    @include type-style("heading-compact-02");
+    color: $text-primary;
+  }
+}
+
+.divider {
+  display: none;
+}
+
+.widgetLoading {
+  padding: $spacing-05;
+  color: $text-secondary;
+  @include type-style("body-compact-01");
+  text-align: center;
+}
+
+.noContent {
+  padding: $spacing-05;
+  color: $text-secondary;
+  @include type-style("body-compact-01");
+  font-style: italic;
+  text-align: center;
+}
+
+.widgetError {
+  padding: $spacing-05;
+  color: $support-error;
+  @include type-style("body-compact-01");
+  font-style: italic;
+  text-align: center;
+}

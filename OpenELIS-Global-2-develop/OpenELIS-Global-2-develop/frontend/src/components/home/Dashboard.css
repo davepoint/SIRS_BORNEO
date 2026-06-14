@@ -1,0 +1,125 @@
+/* src/components/Dashboard.css */
+.home-dashboard-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 50px;
+  padding: 50px;
+}
+
+.dashboard-view {
+  padding: 50px;
+}
+.dashboard-tile {
+  position: relative;
+  padding: 20px;
+  border-radius: 3px;
+  background-color: #f4f4f4;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+  /* Carbon's ClickableTile clips its content with overflow: hidden, which
+   * eats absolutely-positioned pseudo-elements. Allow them to render. */
+  overflow: visible;
+}
+
+/* Left-edge stripe painted as a pseudo-element (rather than border-left or
+ * inset box-shadow) so Carbon's own tile shadow rules can't override it.
+ * Light green by default, Carbon blue on hover. */
+.dashboard-tile::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: #6fdc8c;
+  border-top-left-radius: 3px;
+  border-bottom-left-radius: 3px;
+  transition: background-color 0.15s ease;
+}
+
+.dashboard-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.dashboard-tile:hover::before {
+  background-color: #0f62fe;
+}
+
+.tile-leading-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  color: #0f62fe;
+}
+
+.dashboard-tile__title {
+  margin: 0;
+  font-weight: var(--cds-body-01-font-weight, 400);
+}
+
+.dashboard-tile__subtitle {
+  margin: 0.25rem 0 0;
+  min-height: 1.125rem;
+  color: var(--cds-text-secondary, #525252);
+  font-size: var(--cds-body-compact-01-font-size, 0.875rem);
+  font-weight: var(--cds-body-compact-01-font-weight, 400);
+  line-height: var(--cds-body-compact-01-line-height, 1.28572);
+  letter-spacing: var(--cds-body-compact-01-letter-spacing, 0.16px);
+}
+
+.dashboard-tile__value {
+  margin: 0.5rem 0 0;
+}
+
+.tile-icon {
+  position: absolute;
+  top: 0.1rem;
+  right: 0.1rem;
+}
+
+.icon-wrapper {
+  transition: border-color 0.3s; /* Add a smooth transition effect for the border */
+}
+
+.icon-wrapper:hover {
+  border: 1px solid #78a9ff; /* Add a blue border on hover */
+  cursor: pointer;
+}
+
+.dashboard-tile__title-view {
+  margin: 0;
+}
+
+.dashboard-tile__subtitle-view {
+  margin: 0.25rem 0 0;
+  min-height: 1.5rem;
+  color: var(--cds-text-secondary, #525252);
+}
+
+.dashboard-tile__value-view {
+  margin: 0.5rem 0 0;
+}
+
+@media (max-width: 925px) {
+  .home-dashboard-container {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    padding: 22px;
+  }
+}
+
+@media (max-width: 500px) {
+  .home-dashboard-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 846px) {
+  .dashboard-view {
+    padding: 0;
+  }
+}

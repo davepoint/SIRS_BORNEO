@@ -1,0 +1,139 @@
+@use "@carbon/react/scss/spacing" as *;
+@use "@carbon/react/scss/type" as *;
+@use "@carbon/react/scss/theme" as *;
+
+.relationshipSection {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+
+
+.tableContainer {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding-bottom: 250px;
+  margin-bottom: -250px;
+  -webkit-overflow-scrolling: touch;
+
+
+  :global(.cds--list-box__menu),
+  :global(.cds--date-picker__calendar) {
+    z-index: 9999 !important;
+  }
+
+  :global(.cds--data-table-container),
+  :global(.cds--data-table-content) {
+    overflow: visible !important;
+  }
+
+  :global(.cds--data-table) {
+    thead tr th {
+      border-top: none !important;
+      border-bottom: none !important;
+    }
+
+    thead tr th:first-child {
+      padding-inline-start: 0 !important;
+    }
+
+    tbody tr td {
+      border-top: none !important;
+      border-bottom: none !important;
+    }
+
+    tbody tr td:first-child {
+      padding-inline-start: 0 !important;
+    }
+
+    tr:hover td {
+      border-bottom: none !important;
+    }
+  }
+
+
+  :global(.cds--combo-box) {
+    width: $spacing-13 + $spacing-12 + $spacing-02 + $spacing-01;
+
+    :global(.cds--text-input) {
+      background-color: $field-01 !important;
+    }
+
+    :global(.cds--list-box__menu-item) {
+      height: auto;
+    }
+
+    :global(.cds--list-box__menu-item__option) {
+      white-space: normal;
+      height: auto;
+      overflow-wrap: break-word;
+    }
+  }
+
+  :global(.cds--dropdown) {
+    width: $spacing-13 + $spacing-12 + $spacing-02 + $spacing-01;
+    background-color: $field-01 !important;
+
+    :global(.cds--list-box__menu-item) {
+      height: auto;
+    }
+
+    :global(.cds--list-box__menu-item__option) {
+      white-space: normal;
+      height: auto;
+      overflow-wrap: break-word;
+    }
+  }
+
+  :global(.cds--date-picker) {
+    width: $spacing-13 + $spacing-12 + $spacing-02 + $spacing-01;
+  }
+
+  :global(.cds--list-box__field) {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+.addButtonContainer {
+  padding-block: $spacing-06;
+}
+
+.wrapButton {
+  white-space: normal;
+  text-align: center;
+  word-break: break-word;
+  border-radius: $spacing-01;
+  padding-right: $spacing-05;
+}
+
+.requiredAsterisk {
+  color: $support-error !important;
+  margin-left: $spacing-01;
+}
+
+.readOnlyText {
+  display: inline-block;
+  width: $spacing-13 + $spacing-12 + $spacing-02 + $spacing-01; // 160 + 96 + 4 + 2 = 262px
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.patientLink {
+  display: inline-block;
+  width: $spacing-13 + $spacing-12 + $spacing-02 + $spacing-01; // 160 + 96 + 4 + 2 = 262px
+  text-decoration: underline;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:hover {
+    color: $link-primary-hover;
+  }
+
+  &:visited {
+    color: $link-visited;
+  }
+}

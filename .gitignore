@@ -1,0 +1,64 @@
+# ===== Dependencies =====
+node_modules/
+**/node_modules/
+.pnp
+.pnp.js
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# ===== Build output =====
+dist/
+build/
+out/
+target/
+**/target/
+*.class
+.next/
+.nx/cache
+.nx/workspace-data
+coverage/
+*.tsbuildinfo
+
+# ===== Java / Maven / Gradle =====
+*.jar.original
+.gradle/
+hs_err_pid*
+
+# ===== Logs =====
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===== Secrets & environment (JANGAN commit kredensial!) =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*-secret*
+**/secrets/
+# Kredensial SATUSEHAT/BPJS — simpan di luar repo
+**/satusehat-credentials*
+**/bpjs-credentials*
+
+# ===== IDE / Editor =====
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+*.iml
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Docker runtime data =====
+**/volumes/
+**/pgdata/

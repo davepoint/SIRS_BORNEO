@@ -1,0 +1,46 @@
+@use "@carbon/react/scss/spacing" as *;
+@use "@carbon/react/scss/theme" as *;
+@use "@carbon/react/scss/type" as *;
+
+$header-actions-offset: 6rem; // 3 action buttons × 2rem each — offset to clear global action buttons in header
+
+.patientSearchContainer {
+  position: fixed;
+  top: 0;
+  right: $header-actions-offset;
+  z-index: 9000; // above header (z-index: 8000) but below modals
+  padding-block: $spacing-02;
+  width: 20rem;
+  display: flex;
+  align-items: center;
+}
+
+.searchInput {
+  width: 100%;
+
+  li[role="option"] {
+    height: auto;
+
+    > div {
+      height: auto;
+      white-space: normal;
+      overflow-wrap: break-word;
+      padding-block: $spacing-03;
+    }
+  }
+}
+
+.resultItem {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-02;
+}
+
+.resultFieldBold {
+  @include type-style('heading-compact-01');
+}
+
+.resultField {
+  @include type-style('label-01');
+  color: $text-secondary;
+}
