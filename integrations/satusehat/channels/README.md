@@ -21,4 +21,12 @@ Folder ini menyimpan **ekspor XML** channel Mirth Connect untuk integrasi SATUSE
 - `lab-result.xml` — hasil lab OpenELIS (DiagnosticReport)
 - `medication-request.xml` — resep (MedicationRequest/KFA)
 
+## Logika channel (sebelum diekspor ke XML)
+Logika transformer ditulis dulu sebagai `.js` agar bisa direview di git, lalu
+dipindah ke transformer channel di Mirth dan diekspor sebagai `.xml`:
+
+| File | Untuk channel | Status |
+|------|---------------|--------|
+| `encounter-bundle.transformer.js` | `encounter-bundle` | ✅ Draft — `openmrsGetEncounterBundle()` masih TODO (spesifik skema OpenMRS) |
+
 ⚠️ **Jangan** menaruh `client_secret`/token di dalam XML yang di-commit. Gunakan referensi ke configuration map / environment.

@@ -14,9 +14,9 @@ Fungsi JavaScript reusable (Rhino ES6) untuk channel SATUSEHAT.
 | `satusehat-client.js` | `satusehatGet(path)`, `satusehatPost(path, payload)` | ✅ Draft |
 | `id-resolution.js` | `resolvePatientIhsId(nik)`, `resolvePractitionerIhsId(nik)` | ✅ Draft |
 | `terminology.js` | `loadMappingTables()`, `mapIcd10()`, `mapKfa()`, `mapLoinc()` | ✅ Draft |
-| _builder Bundle_ | `buildBundle(...)`, builder per-resource | ⬜ Fase 2 |
+| `fhir-builder.js` | `newUuid()`, `buildEncounter()`, `buildCondition()`, `buildObservation()`, `buildBundle()` | ✅ Draft |
 
-**Urutan dependensi:** `auth.js` → `satusehat-client.js` → `id-resolution.js`. Import semuanya ke library yang sama.
+**Urutan dependensi:** `auth.js` → `satusehat-client.js` → `id-resolution.js`; `terminology.js` & `fhir-builder.js` independen. Import semuanya ke library yang sama.
 
 ## Konfigurasi (Configuration Map / .env)
 Nilai dibaca via `configurationMap.get(...)`. Isi dari `.env` saat deploy:
